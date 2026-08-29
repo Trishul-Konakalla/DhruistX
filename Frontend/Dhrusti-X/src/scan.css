@@ -1,0 +1,44 @@
+/* ── Scanning overlay ─────────────────────────────────────────── */
+.scan-overlay{position:fixed;inset:0;z-index:999;background:rgba(9,10,32,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.scan-modal{background:linear-gradient(145deg,#13124a,#090b28);border:1px solid #3a1f7a;border-radius:22px;padding:36px 40px;width:min(480px,92vw);text-align:center;box-shadow:0 30px 80px #0a0820cc,0 0 0 1px #5a2aff22}
+.scan-image-wrap{position:relative;width:220px;height:220px;margin:0 auto 28px;border-radius:50%;overflow:hidden;border:2px solid #5a2aff44;box-shadow:0 0 0 6px #1bdcff11,0 0 40px #5a2aff44}
+.scan-image-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:brightness(.85) saturate(1.1)}
+.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#1bdcff,#a855f7,#1bdcff,transparent);box-shadow:0 0 18px #1bdcff,0 0 35px #a855f766;animation:scanMove 1.8s ease-in-out infinite;top:0}
+@keyframes scanMove{0%{top:0;opacity:.9}50%{opacity:1}100%{top:calc(100% - 3px);opacity:.9}}
+.scan-pulse{position:absolute;inset:0;border-radius:50%;animation:scanPulse 2s ease-in-out infinite}
+@keyframes scanPulse{0%,100%{box-shadow:inset 0 0 0 0 #1bdcff00}50%{box-shadow:inset 0 0 30px 4px #1bdcff22}}
+.scan-ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;border-top-color:#1bdcff;border-right-color:#a855f7;animation:scanRing 1.4s linear infinite}
+@keyframes scanRing{to{transform:rotate(360deg)}}
+.scan-modal h3{font-family:Manrope,sans-serif;font-size:18px;color:#f0eaff;margin:0 0 8px;letter-spacing:-.3px}
+.scan-modal p{font-size:12px;color:#9b8fc8;margin:0 0 22px;min-height:18px;transition:opacity .3s}
+.scan-steps{display:flex;flex-direction:column;gap:8px;text-align:left}
+.scan-step{display:flex;align-items:center;gap:10px;font-size:11px;color:#7a6fa8;transition:color .4s}
+.scan-step.active{color:#d4c8ff}
+.scan-step.done{color:#20e6c1}
+.scan-step-dot{width:8px;height:8px;border-radius:50%;background:#2a2060;border:1.5px solid #4a3a8a;flex-shrink:0;transition:all .4s}
+.scan-step.active .scan-step-dot{background:#a855f7;border-color:#a855f7;box-shadow:0 0 8px #a855f7}
+.scan-step.done .scan-step-dot{background:#20e6c1;border-color:#20e6c1;box-shadow:0 0 8px #20e6c1}
+
+/* ── Result page additions ────────────────────────────────────── */
+.prob-bars{display:grid;gap:9px;margin-top:14px}
+.prob-row{display:grid;grid-template-columns:110px 1fr 46px;align-items:center;gap:10px;font-size:11px;color:#5e6880}
+.prob-row b{font-size:11px;color:#2f3754;white-space:nowrap}
+.prob-bar-bg{height:7px;border-radius:20px;background:#ede8ff;overflow:hidden}
+.prob-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6e1ee7,#04cbe8);transition:width .6s ease}
+.prob-bar-fill.top{background:linear-gradient(90deg,#a855f7,#1bdcff)}
+.prob-pct{font-size:10px;font-weight:700;color:#5420ad;text-align:right}
+.gradcam-section{margin-top:24px;border-top:1px solid #e7e8fa;padding-top:20px}
+.gradcam-section h4{font-family:Manrope,sans-serif;font-size:14px;color:#261656;margin:0 0 6px}
+.gradcam-section p{font-size:10px;color:#8490a5;margin:0 0 14px;line-height:1.5}
+.gradcam-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gradcam-img-wrap{border-radius:11px;overflow:hidden;background:#f0ebff;border:1px solid #d8ccff}
+.gradcam-img-wrap img{width:100%;min-height:450px;max-height:650px;object-fit:contain;display:block;background:#1a1040}
+.gradcam-img-wrap span{display:block;font-size:9px;color:#7a6fa8;text-align:center;padding:6px 0 8px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+@media(max-width:700px){.gradcam-grid{grid-template-columns:1fr}.gradcam-img-wrap img{min-height:280px;max-height:420px}}
+.error-banner{background:#fff2f3;border:1px solid #f5c2c7;border-radius:10px;padding:14px 16px;color:#c0384a;font-size:12px;display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.error-banner svg{flex-shrink:0;margin-top:1px}
+.result-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;border-radius:20px;padding:5px 10px;margin-bottom:6px}
+.result-badge.referable{background:#fff0f0;color:#ce4b58}
+.result-badge.no-dr{background:#e4fff2;color:#07895a}
+.result-badge.mild{background:#fff8e1;color:#a07000}
+@media(max-width:700px){.gradcam-grid{grid-template-columns:1fr}.prob-row{grid-template-columns:90px 1fr 40px}}

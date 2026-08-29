@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+.venv_m21_cuda/
+venv/
+env/
+
+# Datasets - DO NOT PUSH
+APTOS_CLEANED/
+train_images/
+test_images/
+train.csv
+test.csv
+sample_submission.csv
+
+# Generated results
+M2_RESULTS/
+M2_1_RESULTS/
+M3_RESULTS/
+backend/outputs/
+
+# Node
+Frontend/Dhrusti-X/node_modules/
+Frontend/Dhrusti-X/dist/
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+
+# Temporary/system
+*.log
+.DS_Store
+Thumbs.db
