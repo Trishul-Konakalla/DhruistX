@@ -1,0 +1,46 @@
+M2 vs M2.3 COMPARISON
+======================
+Metric                          M2     M2.3    Delta
+----------------------------------------------------
+Accuracy                    0.8062   0.7921  -0.0141
+Macro Precision             0.6672   0.6563  -0.0109
+Macro Recall                0.6985   0.6868  -0.0117
+Macro F1                    0.6712   0.6508  -0.0205
+No DR Recall                0.9750   0.9722  -0.0028
+Mild Recall                 0.7353   0.6765  -0.0588
+Moderate Recall             0.6257   0.5989  -0.0267
+Severe Recall               0.6389   0.7222  +0.0833
+Proliferative Recall        0.5179   0.4643  -0.0536
+Composite Score             0.6155   0.6163  +0.0007
+
+
+========================================================
+M2.3 EXPERIMENT COMPLETE
+========================================================
+
+M2 BASELINE:
+  Accuracy            : 80.62%
+  Macro F1            : 0.6712
+  Macro Recall        : 0.6985
+  Severe Recall       : 0.6389
+  Proliferative Recall: 0.5179
+  Composite Score     : 0.6155
+
+M2.3:
+  Accuracy            : 79.21%
+  Macro F1            : 0.6508
+  Macro Recall        : 0.6868
+  Severe Recall       : 0.7222
+  Proliferative Recall: 0.4643
+  Composite Score     : 0.6163
+
+CHANGE (M2.3 - M2):
+  Accuracy            : -0.0141
+  Macro F1            : -0.0205
+  Macro Recall        : -0.0117
+  Severe Recall       : +0.0833
+  Proliferative Recall: -0.0536
+  Composite Score     : +0.0007
+
+RECOMMENDATION: CANDIDATE FOR M3 GRAD-CAM COMPATIBILITY TEST (partial recall improvement)
+========================================================

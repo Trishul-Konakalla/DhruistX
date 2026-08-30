@@ -1,0 +1,30 @@
+M2.2 EXPERIMENT B TRAINING SUMMARY
+====================================
+Architecture    : EfficientNet-B0 + Dropout(0.2) + Linear(1280,5)
+Checkpoint      : C:\Users\TRISHUL\Desktop\DhrustiX\M2_2_RESULTS\checkpoints\efficientnet_b0_m22b_best.pth
+M2 checkpoint   : C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth (UNTOUCHED)
+Input resolution: 224x224 RGB
+Normalization   : ImageNet mean/std
+
+DATASET
+  Train: 2827 | Val: 707 (same 80/20 split as M2, seed=42)
+  Train class counts: {0: 1438, 1: 273, 2: 747, 3: 146, 4: 223}
+
+TRAINING CONFIG
+  Device     : cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)
+  Seed       : 42
+  Batch size : 32
+  Sampler    : shuffle=True (identical to M2)
+  Loss       : FocalLoss(gamma=2.0, alpha=[0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842])
+  Stage 1    : 5 epochs, AdamW lr=1e-3, backbone frozen (identical to M2)
+  Stage 2    : up to 15 epochs, AdamW lr=1e-4, CosineAnnealingLR, patience=6 (identical to M2)
+  Augment    : Rotation(10) + ColorJitter(0.08). HFlip DISABLED. (identical to M2)
+
+SINGLE CONTROLLED CHANGE vs M2
+  Loss function: CrossEntropyLoss -> FocalLoss(gamma=2)
+  Everything else is identical to M2.
+
+Python     : 3.13.2
+PyTorch    : 2.11.0+cu128
+Torchvision: 0.26.0+cu128
+CUDA       : True

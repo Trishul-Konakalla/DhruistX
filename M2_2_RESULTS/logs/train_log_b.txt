@@ -1,0 +1,200 @@
+M2.2 Experiment B Training Log
+Device: cuda
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+PyTorch: 2.11.0+cu128  Torchvision: 0.26.0+cu128  Python: 3.13.2
+
+== STEP 1: Loading M2 train/val split ==
+Train: 2827  Val: 707  -- no overlap confirmed
+
+== STEP 2: Class Distribution ==
+Class                 Train N  Train %  Val N
+  No DR                  1438    50.9%     360
+  Mild                    273     9.7%      68
+  Moderate                747    26.4%     187
+  Severe                  146     5.2%      36
+  Proliferative DR        223     7.9%      56
+
+Pre-loading tensors into RAM...
+Tensors loaded.
+Sampler: shuffle=True (same as M2)  Batch size: 32
+
+== STEP 4: Focal Loss (gamma=2, alpha=M2 class weights) ==
+Alpha weights (M2 baseline): [0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842]
+Loss: FocalLoss(gamma=2.0, alpha=[0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842])
+
+== STEP 5: Building EfficientNet-B0 ==
+Classifier: Dropout(0.2) + Linear(1280, 5)
+M2 checkpoint will NOT be touched. Exp B saves to: C:\Users\TRISHUL\Desktop\DhrustiX\M2_2_RESULTS\checkpoints\efficientnet_b0_m22b_best.pth
+
+== STAGE 1: Head Warmup (backbone frozen, 5 epochs) ==
+S1 Ep 1/5 (21.0s) | TrLoss:0.7741 TrAcc:0.5667 | ValLoss:0.6019 ValAcc:0.6818 MacroPrec:0.5138 MacroRec:0.5525 MacroF1:0.5118
+  NoDR:0.9194 Mild:0.6618 Mod:0.3636 Sev:0.3889 PDR:0.4286
+  --> New best saved (MacroF1=0.5118)
+S1 Ep 2/5 (16.1s) | TrLoss:0.5973 TrAcc:0.6473 | ValLoss:0.5539 ValAcc:0.7270 MacroPrec:0.5489 MacroRec:0.5665 MacroF1:0.5527
+  NoDR:0.9278 Mild:0.5000 Mod:0.5775 Sev:0.4167 PDR:0.4107
+  --> New best saved (MacroF1=0.5527)
+S1 Ep 3/5 (23.4s) | TrLoss:0.5546 TrAcc:0.6834 | ValLoss:0.5373 ValAcc:0.7100 MacroPrec:0.5525 MacroRec:0.5774 MacroF1:0.5343
+  NoDR:0.9167 Mild:0.5588 Mod:0.4492 Sev:0.1944 PDR:0.7679
+S1 Ep 4/5 (13.7s) | TrLoss:0.5342 TrAcc:0.6852 | ValLoss:0.5241 ValAcc:0.6931 MacroPrec:0.5511 MacroRec:0.6097 MacroF1:0.5383
+  NoDR:0.8972 Mild:0.8088 Mod:0.3743 Sev:0.6111 PDR:0.3571
+S1 Ep 5/5 (14.2s) | TrLoss:0.5182 TrAcc:0.6901 | ValLoss:0.5068 ValAcc:0.7298 MacroPrec:0.5678 MacroRec:0.6218 MacroF1:0.5736
+  NoDR:0.9444 Mild:0.6471 Mod:0.4439 Sev:0.5556 PDR:0.5179
+  --> New best saved (MacroF1=0.5736)
+
+== STAGE 2: Fine-Tuning Upper Backbone (up to 15 epochs) ==
+S2 Ep 1/15 (33.7s) | TrLoss:0.4553 TrAcc:0.7287 | ValLoss:0.4537 ValAcc:0.7242 MacroPrec:0.5656 MacroRec:0.6089 MacroF1:0.5532
+  NoDR:0.9500 Mild:0.6471 Mod:0.4492 Sev:0.6944 PDR:0.3036
+S2 Ep 2/15 (31.9s) | TrLoss:0.3326 TrAcc:0.7697 | ValLoss:0.4297 ValAcc:0.7511 MacroPrec:0.5931 MacroRec:0.6407 MacroF1:0.5997
+  NoDR:0.9444 Mild:0.7206 Mod:0.5027 Sev:0.5000 PDR:0.5357
+  --> New best saved (MacroF1=0.5997)
+S2 Ep 3/15 (36.0s) | TrLoss:0.2825 TrAcc:0.8108 | ValLoss:0.4346 ValAcc:0.7652 MacroPrec:0.5963 MacroRec:0.6447 MacroF1:0.6063
+  NoDR:0.9583 Mild:0.6765 Mod:0.5508 Sev:0.5556 PDR:0.4821
+  --> New best saved (MacroF1=0.6063)
+S2 Ep 4/15 (34.6s) | TrLoss:0.2177 TrAcc:0.8536 | ValLoss:0.4230 ValAcc:0.7737 MacroPrec:0.6027 MacroRec:0.6452 MacroF1:0.6116
+  NoDR:0.9583 Mild:0.7206 Mod:0.5829 Sev:0.5000 PDR:0.4643
+  --> New best saved (MacroF1=0.6116)
+S2 Ep 5/15 (38.1s) | TrLoss:0.1935 TrAcc:0.8557 | ValLoss:0.4393 ValAcc:0.7907 MacroPrec:0.6215 MacroRec:0.6376 MacroF1:0.6246
+  NoDR:0.9500 Mild:0.6029 Mod:0.7166 Sev:0.4722 PDR:0.4464
+  --> New best saved (MacroF1=0.6246)
+S2 Ep 6/15 (33.5s) | TrLoss:0.1635 TrAcc:0.8815 | ValLoss:0.4426 ValAcc:0.8020 MacroPrec:0.6342 MacroRec:0.6669 MacroF1:0.6472
+  NoDR:0.9556 Mild:0.6912 Mod:0.6898 Sev:0.4444 PDR:0.5536
+  --> New best saved (MacroF1=0.6472)
+S2 Ep 7/15 (36.2s) | TrLoss:0.1403 TrAcc:0.8903 | ValLoss:0.4683 ValAcc:0.7977 MacroPrec:0.6307 MacroRec:0.6584 MacroF1:0.6391
+  NoDR:0.9556 Mild:0.6618 Mod:0.7005 Sev:0.5278 PDR:0.4464
+S2 Ep 8/15 (35.4s) | TrLoss:0.1243 TrAcc:0.9063 | ValLoss:0.4619 ValAcc:0.8119 MacroPrec:0.6454 MacroRec:0.6680 MacroF1:0.6546
+  NoDR:0.9694 Mild:0.7353 Mod:0.7005 Sev:0.4167 PDR:0.5179
+  --> New best saved (MacroF1=0.6546)
+S2 Ep 9/15 (41.9s) | TrLoss:0.0981 TrAcc:0.9225 | ValLoss:0.5097 ValAcc:0.8091 MacroPrec:0.6349 MacroRec:0.6411 MacroF1:0.6364
+  NoDR:0.9694 Mild:0.7059 Mod:0.7326 Sev:0.3333 PDR:0.4643
+S2 Ep 10/15 (18.9s) | TrLoss:0.0916 TrAcc:0.9218 | ValLoss:0.5091 ValAcc:0.8105 MacroPrec:0.6395 MacroRec:0.6453 MacroF1:0.6417
+  NoDR:0.9639 Mild:0.6324 Mod:0.7594 Sev:0.3889 PDR:0.4821
+S2 Ep 11/15 (18.7s) | TrLoss:0.0894 TrAcc:0.9353 | ValLoss:0.5043 ValAcc:0.8034 MacroPrec:0.6352 MacroRec:0.6538 MacroF1:0.6418
+  NoDR:0.9694 Mild:0.6471 Mod:0.7059 Sev:0.5000 PDR:0.4464
+S2 Ep 12/15 (17.0s) | TrLoss:0.0816 TrAcc:0.9349 | ValLoss:0.5306 ValAcc:0.8147 MacroPrec:0.6525 MacroRec:0.6626 MacroF1:0.6565
+  NoDR:0.9694 Mild:0.6765 Mod:0.7326 Sev:0.4167 PDR:0.5179
+  --> New best saved (MacroF1=0.6565)
+S2 Ep 13/15 (26.9s) | TrLoss:0.0776 TrAcc:0.9349 | ValLoss:0.5158 ValAcc:0.8048 MacroPrec:0.6324 MacroRec:0.6458 MacroF1:0.6379
+  NoDR:0.9722 Mild:0.6618 Mod:0.7059 Sev:0.3889 PDR:0.5000
+S2 Ep 14/15 (90.3s) | TrLoss:0.0833 TrAcc:0.9349 | ValLoss:0.5255 ValAcc:0.8105 MacroPrec:0.6392 MacroRec:0.6454 MacroF1:0.6420
+  NoDR:0.9667 Mild:0.6176 Mod:0.7540 Sev:0.3889 PDR:0.5000
+S2 Ep 15/15 (80.2s) | TrLoss:0.0770 TrAcc:0.9395 | ValLoss:0.5461 ValAcc:0.8062 MacroPrec:0.6290 MacroRec:0.6371 MacroF1:0.6314
+  NoDR:0.9694 Mild:0.6912 Mod:0.7273 Sev:0.3333 PDR:0.4643
+
+== STEP 7: Saving training curves ==
+
+== STEP 8: Final evaluation on best Exp B checkpoint ==
+M2.2 EXPERIMENT B — CLASSIFICATION REPORT
+==========================================
+Loss: FocalLoss(gamma=2, alpha=M2_class_weights)
+Sampler: shuffle=True (same as M2, no WeightedRandomSampler)
+Augmentation: identical to M2
+
+Accuracy       : 0.8147 (81.47%)
+Macro Precision: 0.6525
+Macro Recall   : 0.6626
+Macro F1       : 0.6565
+
+Class                  Prec    Rec     F1   Sup
+------------------------------------------------
+  No DR              0.9749 0.9694 0.9721   360
+  Mild               0.5897 0.6765 0.6301    68
+  Moderate           0.7654 0.7326 0.7486   187
+  Severe             0.3750 0.4167 0.3947    36
+  Proliferative DR   0.5577 0.5179 0.5370    56
+
+CONFUSION MATRIX
+[[349   7   3   0   1]
+ [  5  46  16   0   1]
+ [  3  22 137  12  13]
+ [  0   0  13  15   8]
+ [  1   3  10  13  29]]
+
+== STEP 9: High-Risk Error Analysis ==
+Actual Proliferative DR predicted as:
+  -> No DR: 1
+  -> Mild: 3
+  -> Moderate: 10
+  -> Severe: 13
+  -> Proliferative DR: 29
+Actual Severe DR predicted as:
+  -> No DR: 0
+  -> Mild: 0
+  -> Moderate: 13
+  -> Severe: 15
+  -> Proliferative DR: 8
+
+M2 vs Exp A (Sampler) vs Exp B (Focal Loss) COMPARISON
+=======================================================
+Metric                          M2    Exp A    Exp B     B-M2
+--------------------------------------------------------------
+Accuracy                    0.8062   0.8133   0.8147  +0.0085
+Macro Precision             0.6672   0.6485   0.6525  -0.0146
+Macro Recall                0.6985   0.6727   0.6626  -0.0359
+Macro F1                    0.6712   0.6574   0.6565  -0.0147
+No DR Recall                0.9750   0.9611   0.9694  -0.0056
+Mild Recall                 0.7353   0.7206   0.6765  -0.0588
+Moderate Recall             0.6257   0.7273   0.7326  +0.1070
+Severe Recall               0.6389   0.4722   0.4167  -0.2222
+Proliferative Recall        0.5179   0.4821   0.5179  +0.0000
+
+M2.2 EXPERIMENT B TRAINING SUMMARY
+====================================
+Architecture    : EfficientNet-B0 + Dropout(0.2) + Linear(1280,5)
+Checkpoint      : C:\Users\TRISHUL\Desktop\DhrustiX\M2_2_RESULTS\checkpoints\efficientnet_b0_m22b_best.pth
+M2 checkpoint   : C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth (UNTOUCHED)
+Input resolution: 224x224 RGB
+Normalization   : ImageNet mean/std
+
+DATASET
+  Train: 2827 | Val: 707 (same 80/20 split as M2, seed=42)
+  Train class counts: {0: 1438, 1: 273, 2: 747, 3: 146, 4: 223}
+
+TRAINING CONFIG
+  Device     : cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)
+  Seed       : 42
+  Batch size : 32
+  Sampler    : shuffle=True (identical to M2)
+  Loss       : FocalLoss(gamma=2.0, alpha=[0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842])
+  Stage 1    : 5 epochs, AdamW lr=1e-3, backbone frozen (identical to M2)
+  Stage 2    : up to 15 epochs, AdamW lr=1e-4, CosineAnnealingLR, patience=6 (identical to M2)
+  Augment    : Rotation(10) + ColorJitter(0.08). HFlip DISABLED. (identical to M2)
+
+SINGLE CONTROLLED CHANGE vs M2
+  Loss function: CrossEntropyLoss -> FocalLoss(gamma=2)
+  Everything else is identical to M2.
+
+Python     : 3.13.2
+PyTorch    : 2.11.0+cu128
+Torchvision: 0.26.0+cu128
+CUDA       : True
+
+========================================================
+M2.2 EXPERIMENT B COMPLETE
+========================================================
+
+M2 BASELINE:
+  Accuracy            : 80.62%
+  Macro F1            : 0.6712
+  Macro Recall        : 0.6985
+  Severe Recall       : 0.6389
+  Proliferative Recall: 0.5179
+
+EXP B (Focal Loss):
+  Accuracy            : 81.47%
+  Macro F1            : 0.6565
+  Macro Recall        : 0.6626
+  Severe Recall       : 0.4167
+  Proliferative Recall: 0.5179
+
+CHANGE (Exp B - M2):
+  Accuracy            : +0.0085
+  Macro F1            : -0.0147
+  Macro Recall        : -0.0359
+  Severe Recall       : -0.2222
+  Proliferative Recall: +0.0000
+
+RECOMMENDATION: KEEP M2 -- EXP B DID NOT IMPROVE SUFFICIENTLY
+========================================================
+
+M2 checkpoint safety check: EXISTS at C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth
+M2.2 Experiment B complete.

@@ -1,0 +1,46 @@
+M2 vs M2.4 COMPARISON
+======================
+Metric                          M2     M2.4    Delta
+------------------------------------------------------
+Accuracy                    0.8062   0.7949  -0.0113
+Macro Precision             0.6672   0.6995  +0.0323
+Macro Recall                0.6985   0.5356  -0.1630
+Macro F1                    0.6712   0.5344  -0.1368
+No DR Recall                0.9750   0.9806  +0.0056
+Mild Recall                 0.7353   0.6324  -0.1029
+Moderate Recall             0.6257   0.8289  +0.2032
+Severe Recall               0.6389   0.1111  -0.5278
+Proliferative Recall        0.5179   0.1250  -0.3929
+Composite Score             0.6109   0.2638  -0.3471
+
+
+==========================================================
+M2.4 EXPERIMENT COMPLETE
+==========================================================
+
+M2 BASELINE:
+  Accuracy            : 80.62%
+  Macro F1            : 0.6712
+  Macro Recall        : 0.6985
+  Severe Recall       : 0.6389
+  Proliferative Recall: 0.5179
+  Composite Score     : 0.6109
+
+M2.4:
+  Accuracy            : 79.49%
+  Macro F1            : 0.5344
+  Macro Recall        : 0.5356
+  Severe Recall       : 0.1111
+  Proliferative Recall: 0.1250
+  Composite Score     : 0.2638
+
+CHANGE (M2.4 - M2):
+  Accuracy            : -0.0113
+  Macro F1            : -0.1368
+  Macro Recall        : -0.1630
+  Severe Recall       : -0.5278
+  Proliferative Recall: -0.3929
+  Composite Score     : -0.3471
+
+RECOMMENDATION: KEEP M2 — M2.4 did not improve sufficiently
+==========================================================

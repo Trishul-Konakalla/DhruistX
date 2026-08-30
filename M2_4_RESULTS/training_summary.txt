@@ -1,0 +1,36 @@
+M2.4 TRAINING SUMMARY
+======================
+Architecture    : EfficientNet-B0 + Dropout(0.2) + Linear(1280,5)
+Checkpoint      : C:\Users\TRISHUL\Desktop\DhrustiX\M2_4_RESULTS\checkpoints\efficientnet_b0_m24_best.pth
+M2 checkpoint   : C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth (UNTOUCHED)
+Input resolution: 224x224 RGB
+Normalization   : ImageNet mean/std
+
+DATASET
+  Train: 2827 | Val: 707 (same 80/20 split as M2, seed=42)
+  Train class counts: {0: 1438, 1: 273, 2: 747, 3: 146, 4: 223}
+
+TRAINING CONFIG
+  Device     : cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)
+  Seed       : 42
+  Batch size : 32
+  Sampler    : shuffle=True (no WeightedRandomSampler)
+  Loss       : CrossEntropyLoss(weight=soft_balanced=[0.48260000348091125, 1.1075999736785889, 0.6696000099182129, 1.5146000385284424, 1.2254999876022339])
+  Stage 1    : 5 epochs, AdamW lr=1e-3 (head only, backbone frozen)
+  Stage 2    : up to 20 epochs, features[6:]+classifier unfrozen,
+               AdamW lr=1e-4, CosineAnnealingLR, patience=7
+  Augment    : Majority (No DR/Mild/Mod): Rotation(10)+ColorJitter(0.08) [M2 baseline]
+               Minority (Severe/PDR): RandomResizedCrop(0.80-1.0)+Rotation(20)+ColorJitter(0.15)
+               HFlip DISABLED on all classes
+  Checkpoint : Composite = 0.35*MacroF1 + 0.325*SevereRecall + 0.325*PDRRecall
+
+CHANGES vs M2
+  1. Class-conditional augmentation: stronger aug for Severe/PDR only
+  2. Soft balanced weights: sqrt-smoothed inverse-frequency, mean-normalized
+  3. Deeper partial unfreeze: features[6:] (M2 used features[5:])
+  4. Balanced composite checkpoint metric: equal weight to Severe and PDR recall
+
+Python     : 3.13.2
+PyTorch    : 2.11.0+cu128
+Torchvision: 0.26.0+cu128
+CUDA       : True

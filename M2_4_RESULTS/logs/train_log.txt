@@ -1,0 +1,211 @@
+M2.4 Training Log
+Device: cuda
+GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+PyTorch: 2.11.0+cu128  Torchvision: 0.26.0+cu128  Python: 3.13.2
+M2 checkpoint verified: C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth  (16,353,925 bytes) -- WILL NOT BE TOUCHED
+
+== STEP 1: Loading M2 train/val split ==
+Train: 2827  Val: 707  -- no overlap confirmed
+
+== STEP 2: Class Distribution ==
+Class                 Train N  Train %  Val N
+  No DR                  1438    50.9%     360
+  Mild                    273     9.7%      68
+  Moderate                747    26.4%     187
+  Severe                  146     5.2%      36
+  Proliferative DR        223     7.9%      56
+
+== STEP 3: Class-Conditional Augmentation ==
+  Minority (Severe, PDR): Rotation(20), ColorJitter(0.15,0.15), RandomResizedCrop(scale=0.80-1.0)
+  Majority (No DR, Mild, Moderate): Rotation(10), ColorJitter(0.08,0.08)  [M2 baseline]
+  HFlip: DISABLED on all classes (retinal anatomical asymmetry)
+Datasets built. Train: 2827  Val: 707
+
+== STEP 4: Soft Balanced Weights (sqrt-smoothed) ==
+  M2 raw weights  : [0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842]
+  M2.4 soft weights: [0.48260000348091125, 1.1075999736785889, 0.6696000099182129, 1.5146000385284424, 1.2254999876022339]
+  Severe weight ratio M2.4/M2: 0.391
+  PDR    weight ratio M2.4/M2: 0.483
+Loss: CrossEntropyLoss(weight=soft_balanced)
+
+== STEP 5: Building EfficientNet-B0 ==
+Classifier: Dropout(0.2) + Linear(1280, 5)
+M2 checkpoint untouched. M2.4 saves to: C:\Users\TRISHUL\Desktop\DhrustiX\M2_4_RESULTS\checkpoints\efficientnet_b0_m24_best.pth
+
+== STAGE 1: Head Warmup (backbone frozen, 5 epochs, lr=1e-3) ==
+S1 Ep 1/5 (43.1s) | TrLoss:1.0612 TrAcc:0.7022 | ValLoss:1.1464 ValAcc:0.7369 MacroF1:0.4183 Comp:0.1638
+  NoDR:0.9528 Mild:0.3382 Mod:0.8128 Sev:0.0000 PDR:0.0536
+  --> New best saved (Composite=0.1638)
+S1 Ep 2/5 (32.5s) | TrLoss:0.7936 TrAcc:0.7786 | ValLoss:1.1913 ValAcc:0.7468 MacroF1:0.4344 Comp:0.1901
+  NoDR:0.9500 Mild:0.2500 Mod:0.8717 Sev:0.0278 PDR:0.0893
+  --> New best saved (Composite=0.1901)
+S1 Ep 3/5 (36.1s) | TrLoss:0.7204 TrAcc:0.7906 | ValLoss:1.1191 ValAcc:0.7412 MacroF1:0.4583 Comp:0.2017
+  NoDR:0.9667 Mild:0.5000 Mod:0.7273 Sev:0.0556 PDR:0.0714
+  --> New best saved (Composite=0.2017)
+S1 Ep 4/5 (51.4s) | TrLoss:0.6940 TrAcc:0.7895 | ValLoss:1.0890 ValAcc:0.7412 MacroF1:0.4820 Comp:0.2338
+  NoDR:0.9556 Mild:0.5735 Mod:0.7059 Sev:0.1111 PDR:0.0893
+  --> New best saved (Composite=0.2338)
+S1 Ep 5/5 (23.8s) | TrLoss:0.6590 TrAcc:0.8090 | ValLoss:1.1043 ValAcc:0.7624 MacroF1:0.4907 Comp:0.2369
+  NoDR:0.9611 Mild:0.4412 Mod:0.8235 Sev:0.1111 PDR:0.0893
+  --> New best saved (Composite=0.2369)
+
+== STAGE 2: Partial Unfreeze features[6:] + classifier (up to 20 epochs, lr=1e-4) ==
+S2 Ep 1/20 (57.0s) | TrLoss:0.5837 TrAcc:0.8210 | ValLoss:1.2108 ValAcc:0.7779 MacroF1:0.4953 Comp:0.2204
+  NoDR:0.9667 Mild:0.5882 Mod:0.8289 Sev:0.0556 PDR:0.0893
+S2 Ep 2/20 (63.8s) | TrLoss:0.4708 TrAcc:0.8603 | ValLoss:1.2238 ValAcc:0.7836 MacroF1:0.5139 Comp:0.2418
+  NoDR:0.9722 Mild:0.6176 Mod:0.8182 Sev:0.0833 PDR:0.1071
+  --> New best saved (Composite=0.2418)
+S2 Ep 3/20 (60.5s) | TrLoss:0.4330 TrAcc:0.8727 | ValLoss:1.2952 ValAcc:0.7822 MacroF1:0.5055 Comp:0.2330
+  NoDR:0.9639 Mild:0.5882 Mod:0.8449 Sev:0.0833 PDR:0.0893
+S2 Ep 4/20 (60.0s) | TrLoss:0.3727 TrAcc:0.8925 | ValLoss:1.4244 ValAcc:0.7822 MacroF1:0.4851 Comp:0.2085
+  NoDR:0.9694 Mild:0.5000 Mod:0.8824 Sev:0.0833 PDR:0.0357
+S2 Ep 5/20 (59.8s) | TrLoss:0.3415 TrAcc:0.9059 | ValLoss:1.1671 ValAcc:0.7893 MacroF1:0.5233 Comp:0.2515
+  NoDR:0.9750 Mild:0.6176 Mod:0.8342 Sev:0.1389 PDR:0.0714
+  --> New best saved (Composite=0.2515)
+S2 Ep 6/20 (46.8s) | TrLoss:0.2969 TrAcc:0.9186 | ValLoss:1.4550 ValAcc:0.7850 MacroF1:0.5000 Comp:0.2253
+  NoDR:0.9778 Mild:0.6029 Mod:0.8289 Sev:0.0833 PDR:0.0714
+S2 Ep 7/20 (64.9s) | TrLoss:0.2819 TrAcc:0.9229 | ValLoss:1.4303 ValAcc:0.7836 MacroF1:0.4901 Comp:0.2102
+  NoDR:0.9694 Mild:0.6176 Mod:0.8449 Sev:0.0833 PDR:0.0357
+S2 Ep 8/20 (63.9s) | TrLoss:0.2485 TrAcc:0.9360 | ValLoss:1.2378 ValAcc:0.7949 MacroF1:0.5344 Comp:0.2638
+  NoDR:0.9806 Mild:0.6324 Mod:0.8289 Sev:0.1111 PDR:0.1250
+  --> New best saved (Composite=0.2638)
+S2 Ep 9/20 (49.7s) | TrLoss:0.2219 TrAcc:0.9392 | ValLoss:1.3728 ValAcc:0.7836 MacroF1:0.4918 Comp:0.2166
+  NoDR:0.9694 Mild:0.5294 Mod:0.8717 Sev:0.0833 PDR:0.0536
+S2 Ep 10/20 (68.8s) | TrLoss:0.1905 TrAcc:0.9498 | ValLoss:1.4613 ValAcc:0.7893 MacroF1:0.4988 Comp:0.2249
+  NoDR:0.9694 Mild:0.4853 Mod:0.9037 Sev:0.0833 PDR:0.0714
+S2 Ep 11/20 (58.2s) | TrLoss:0.1981 TrAcc:0.9530 | ValLoss:1.3157 ValAcc:0.7878 MacroF1:0.5122 Comp:0.2412
+  NoDR:0.9778 Mild:0.5735 Mod:0.8396 Sev:0.0833 PDR:0.1071
+S2 Ep 12/20 (62.8s) | TrLoss:0.1774 TrAcc:0.9568 | ValLoss:1.4603 ValAcc:0.7822 MacroF1:0.4853 Comp:0.2086
+  NoDR:0.9722 Mild:0.5294 Mod:0.8663 Sev:0.0833 PDR:0.0357
+S2 Ep 13/20 (62.6s) | TrLoss:0.1772 TrAcc:0.9568 | ValLoss:1.4905 ValAcc:0.7878 MacroF1:0.5028 Comp:0.2321
+  NoDR:0.9722 Mild:0.5000 Mod:0.8824 Sev:0.0833 PDR:0.0893
+S2 Ep 14/20 (63.6s) | TrLoss:0.1602 TrAcc:0.9604 | ValLoss:1.4455 ValAcc:0.7893 MacroF1:0.5037 Comp:0.2324
+  NoDR:0.9722 Mild:0.5000 Mod:0.8877 Sev:0.0833 PDR:0.0893
+S2 Ep 15/20 (34.4s) | TrLoss:0.1482 TrAcc:0.9632 | ValLoss:1.4308 ValAcc:0.7836 MacroF1:0.4998 Comp:0.2310
+  NoDR:0.9694 Mild:0.5147 Mod:0.8663 Sev:0.0833 PDR:0.0893
+Early stopping at S2 epoch 15 (no composite gain for 7 epochs)
+
+== Saving training curves ==
+Training curves saved to C:\Users\TRISHUL\Desktop\DhrustiX\M2_4_RESULTS\plots/training_curves.png
+
+== Final evaluation on best M2.4 checkpoint ==
+Accuracy      : 0.7949 (79.49%)
+Macro F1      : 0.5344
+Macro Recall  : 0.5356
+Severe Recall : 0.1111
+PDR Recall    : 0.1250
+Composite     : 0.2638
+Confusion matrix saved.
+
+M2.4 CLASSIFICATION REPORT
+===========================
+Class-Conditional Augmentation + Soft Balanced Weights + Deeper Partial Unfreeze (features[6:])
+
+Accuracy        : 0.7949 (79.49%)
+Macro Precision : 0.6995
+Macro Recall    : 0.5356
+Macro F1        : 0.5344
+Weighted F1     : 0.7669
+Composite Score : 0.2638  (0.35*F1 + 0.325*SevRec + 0.325*PDRRec)
+
+Class                  Prec    Rec     F1   Sup
+------------------------------------------------
+  No DR              0.9592 0.9806 0.9698   360
+  Mild               0.5309 0.6324 0.5772    68
+  Moderate           0.6405 0.8289 0.7226   187
+  Severe             0.6667 0.1111 0.1905    36
+  Proliferative DR   0.7000 0.1250 0.2121    56
+
+CONFUSION MATRIX
+[[353   4   3   0   0]
+ [  9  43  16   0   0]
+ [  5  27 155   0   0]
+ [  0   1  28   4   3]
+ [  1   6  40   2   7]]
+
+M2 vs M2.4 COMPARISON
+======================
+Metric                          M2     M2.4    Delta
+------------------------------------------------------
+Accuracy                    0.8062   0.7949  -0.0113
+Macro Precision             0.6672   0.6995  +0.0323
+Macro Recall                0.6985   0.5356  -0.1630
+Macro F1                    0.6712   0.5344  -0.1368
+No DR Recall                0.9750   0.9806  +0.0056
+Mild Recall                 0.7353   0.6324  -0.1029
+Moderate Recall             0.6257   0.8289  +0.2032
+Severe Recall               0.6389   0.1111  -0.5278
+Proliferative Recall        0.5179   0.1250  -0.3929
+Composite Score             0.6109   0.2638  -0.3471
+
+
+==========================================================
+M2.4 EXPERIMENT COMPLETE
+==========================================================
+
+M2 BASELINE:
+  Accuracy            : 80.62%
+  Macro F1            : 0.6712
+  Macro Recall        : 0.6985
+  Severe Recall       : 0.6389
+  Proliferative Recall: 0.5179
+  Composite Score     : 0.6109
+
+M2.4:
+  Accuracy            : 79.49%
+  Macro F1            : 0.5344
+  Macro Recall        : 0.5356
+  Severe Recall       : 0.1111
+  Proliferative Recall: 0.1250
+  Composite Score     : 0.2638
+
+CHANGE (M2.4 - M2):
+  Accuracy            : -0.0113
+  Macro F1            : -0.1368
+  Macro Recall        : -0.1630
+  Severe Recall       : -0.5278
+  Proliferative Recall: -0.3929
+  Composite Score     : -0.3471
+
+RECOMMENDATION: KEEP M2 — M2.4 did not improve sufficiently
+==========================================================
+
+M2.4 TRAINING SUMMARY
+======================
+Architecture    : EfficientNet-B0 + Dropout(0.2) + Linear(1280,5)
+Checkpoint      : C:\Users\TRISHUL\Desktop\DhrustiX\M2_4_RESULTS\checkpoints\efficientnet_b0_m24_best.pth
+M2 checkpoint   : C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth (UNTOUCHED)
+Input resolution: 224x224 RGB
+Normalization   : ImageNet mean/std
+
+DATASET
+  Train: 2827 | Val: 707 (same 80/20 split as M2, seed=42)
+  Train class counts: {0: 1438, 1: 273, 2: 747, 3: 146, 4: 223}
+
+TRAINING CONFIG
+  Device     : cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)
+  Seed       : 42
+  Batch size : 32
+  Sampler    : shuffle=True (no WeightedRandomSampler)
+  Loss       : CrossEntropyLoss(weight=soft_balanced=[0.48260000348091125, 1.1075999736785889, 0.6696000099182129, 1.5146000385284424, 1.2254999876022339])
+  Stage 1    : 5 epochs, AdamW lr=1e-3 (head only, backbone frozen)
+  Stage 2    : up to 20 epochs, features[6:]+classifier unfrozen,
+               AdamW lr=1e-4, CosineAnnealingLR, patience=7
+  Augment    : Majority (No DR/Mild/Mod): Rotation(10)+ColorJitter(0.08) [M2 baseline]
+               Minority (Severe/PDR): RandomResizedCrop(0.80-1.0)+Rotation(20)+ColorJitter(0.15)
+               HFlip DISABLED on all classes
+  Checkpoint : Composite = 0.35*MacroF1 + 0.325*SevereRecall + 0.325*PDRRecall
+
+CHANGES vs M2
+  1. Class-conditional augmentation: stronger aug for Severe/PDR only
+  2. Soft balanced weights: sqrt-smoothed inverse-frequency, mean-normalized
+  3. Deeper partial unfreeze: features[6:] (M2 used features[5:])
+  4. Balanced composite checkpoint metric: equal weight to Severe and PDR recall
+
+Python     : 3.13.2
+PyTorch    : 2.11.0+cu128
+Torchvision: 0.26.0+cu128
+CUDA       : True
+
+M2 checkpoint safety check PASSED: size=16,353,925 bytes (unchanged)
+M2.4 training complete.

@@ -1,0 +1,24 @@
+M2.3 CLASSIFICATION REPORT
+===========================
+Full-backbone fine-tuning, differential LRs, label_smoothing=0.1, RandomResizedCrop
+
+Accuracy       : 0.7921 (79.21%)
+Macro Precision: 0.6563
+Macro Recall   : 0.6868
+Macro F1       : 0.6508
+Composite Score: 0.6163  (0.4*F1 + 0.3*SevRec + 0.3*PDRRec)
+
+Class                  Prec    Rec     F1   Sup
+------------------------------------------------
+  No DR              0.9589 0.9722 0.9655   360
+  Mild               0.4946 0.6765 0.5714    68
+  Moderate           0.8116 0.5989 0.6892   187
+  Severe             0.3662 0.7222 0.4860    36
+  Proliferative DR   0.6500 0.4643 0.5417    56
+
+CONFUSION MATRIX
+[[350   6   2   1   1]
+ [  6  46  14   1   1]
+ [  8  34 112  26   7]
+ [  0   2   3  26   5]
+ [  1   5   7  17  26]]

@@ -1,0 +1,25 @@
+M2.2 EXPERIMENT B — CLASSIFICATION REPORT
+==========================================
+Loss: FocalLoss(gamma=2, alpha=M2_class_weights)
+Sampler: shuffle=True (same as M2, no WeightedRandomSampler)
+Augmentation: identical to M2
+
+Accuracy       : 0.8147 (81.47%)
+Macro Precision: 0.6525
+Macro Recall   : 0.6626
+Macro F1       : 0.6565
+
+Class                  Prec    Rec     F1   Sup
+------------------------------------------------
+  No DR              0.9749 0.9694 0.9721   360
+  Mild               0.5897 0.6765 0.6301    68
+  Moderate           0.7654 0.7326 0.7486   187
+  Severe             0.3750 0.4167 0.3947    36
+  Proliferative DR   0.5577 0.5179 0.5370    56
+
+CONFUSION MATRIX
+[[349   7   3   0   1]
+ [  5  46  16   0   1]
+ [  3  22 137  12  13]
+ [  0   0  13  15   8]
+ [  1   3  10  13  29]]

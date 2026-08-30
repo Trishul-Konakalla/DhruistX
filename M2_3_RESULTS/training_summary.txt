@@ -1,0 +1,37 @@
+M2.3 TRAINING SUMMARY
+======================
+Architecture    : EfficientNet-B0 + Dropout(0.2) + Linear(1280,5)
+Checkpoint      : C:\Users\TRISHUL\Desktop\DhrustiX\M2_3_RESULTS\checkpoints\efficientnet_b0_m23_best.pth
+M2 checkpoint   : C:\Users\TRISHUL\Desktop\DhrustiX\models\efficientnet_b0_best.pth (UNTOUCHED)
+Input resolution: 224x224 RGB
+Normalization   : ImageNet mean/std
+
+DATASET
+  Train: 2827 | Val: 707 (same 80/20 split as M2, seed=42)
+  Train class counts: {0: 1438, 1: 273, 2: 747, 3: 146, 4: 223}
+
+TRAINING CONFIG
+  Device     : cuda (NVIDIA GeForce RTX 3050 6GB Laptop GPU)
+  Seed       : 42
+  Batch size : 32
+  Sampler    : shuffle=True (same as M2)
+  Loss       : CrossEntropyLoss(weight=[0.39320001006126404, 2.0710999965667725, 0.7569000124931335, 3.8726000785827637, 2.535399913787842], label_smoothing=0.1)
+  Stage 1    : 5 epochs, AdamW lr=2e-4 (head only, backbone frozen)
+  Stage 2    : up to 30 epochs, full backbone, differential LRs:
+               features[0:4]=1e-5, features[4:]=5e-5, classifier=2e-4
+               CosineAnnealingLR, patience=10
+  Augment    : RandomResizedCrop(224,scale=(0.85,1.0)) + Rotation(15) + ColorJitter(0.10). HFlip DISABLED.
+  Checkpoint : Composite = 0.4*MacroF1 + 0.3*SevereRecall + 0.3*PDRRecall
+
+CHANGES vs M2
+  1. Full backbone unfreeze in Stage 2 (M2 only unfroze features[5:])
+  2. Differential LRs: early backbone 1e-5, later backbone 5e-5, head 2e-4
+  3. label_smoothing=0.1 added to CrossEntropyLoss
+  4. RandomResizedCrop(224, scale=(0.85,1.0)) added to augmentation
+  5. Stage 2 extended to 30 epochs, patience=10
+  6. Checkpoint metric: composite score (not Macro F1 alone)
+
+Python     : 3.13.2
+PyTorch    : 2.11.0+cu128
+Torchvision: 0.26.0+cu128
+CUDA       : True
